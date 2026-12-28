@@ -2,7 +2,6 @@
   description = "Home Manager configuration of iqbalsonata";
 
   inputs = {
-    # Specify the source of Home Manager and Nixpkgs.
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -37,15 +36,10 @@
         inherit inputs;
       };
 
-      # Specify your home configuration modules here, for example,
-      # the path to your home.nix.
       modules = [
         ./config/home/home.nix
         inputs.nixvim.homeModules.nixvim
       ];
-
-      # Optionally use extraSpecialArgs
-      # to pass through arguments to home.nix
     };
   };
 }

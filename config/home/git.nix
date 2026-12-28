@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{
   programs.git = {
     enable = true;
     settings = {
@@ -10,7 +10,6 @@
       diff.tool = "vimdiff";
       difftool.prompt = false;
       merge.tool = "vimdiff";
-
     };
   };
   programs.git-credential-oauth.enable = true;

@@ -1,11 +1,22 @@
 {
   config = {
-    extraConfigLuaPre = ''
-      vim.fn.sign_define("diagnosticsignerror", { text = " ", texthl = "diagnosticerror", linehl = "", numhl = "" })
-      vim.fn.sign_define("diagnosticsignwarn", { text = " ", texthl = "diagnosticwarn", linehl = "", numhl = "" })
-      vim.fn.sign_define("diagnosticsignhint", { text = "󰌵", texthl = "diagnostichint", linehl = "", numhl = "" })
-      vim.fn.sign_define("diagnosticsigninfo", { text = " ", texthl = "diagnosticinfo", linehl = "", numhl = "" })
-    '';
+    diagnostic.settings = {
+      signs.text.__raw = ''
+        {
+          [vim.diagnostic.severity.ERROR] = " ",
+          [vim.diagnostic.severity.WARN] = " ",
+          [vim.diagnostic.severity.HINT] = "󰌵",
+          [vim.diagnostic.severity.INFO] = " ",
+        }
+      '';
+      jump.on_jump.__raw = ''
+        function(diagnostic, bufnr)
+          if diagnostic then
+            vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+          end
+        end
+      '';
+    };
 
     opts = {
       number = true;
@@ -19,7 +30,6 @@
       mouse = "a";
       scrolloff = 12;
       breakindent = true;
-      rnu = true;
       ignorecase = true;
       smartcase = true;
       hidden = true;

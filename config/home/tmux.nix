@@ -1,8 +1,11 @@
 {
+  config,
+  lib,
   pkgs,
-  
   ...
-}: {
+}: let
+  tms = lib.getExe pkgs.tmux-sessionizer;
+in {
   programs.tmux = {
     enable = true;
     mouse = true;
@@ -43,18 +46,12 @@
           set -g @shell_mode 'vi'
           set -g @yank_selection_mouse 'clipboard'
 
-          run -b 'tmux bind -t vi-copy v begin-selection 2> /dev/null || true'
-          run -b 'tmux bind -T copy-mode-vi v send -X begin-selection 2> /dev/null || true'
-          run -b 'tmux bind -t vi-copy C-v rectangle-toggle 2> /dev/null || true'
-          run -b 'tmux bind -T copy-mode-vi C-v send -X rectangle-toggle 2> /dev/null || true'
-          run -b 'tmux bind -t vi-copy y copy-selection 2> /dev/null || true'
-          run -b 'tmux bind -T copy-mode-vi y send -X copy-selection-and-cancel 2> /dev/null || true'
-          run -b 'tmux bind -t vi-copy Escape cancel 2> /dev/null || true'
-          run -b 'tmux bind -T copy-mode-vi Escape send -X cancel 2> /dev/null || true'
-          run -b 'tmux bind -t vi-copy H start-of-line 2> /dev/null || true'
-          run -b 'tmux bind -T copy-mode-vi H send -X start-of-line 2> /dev/null || true'
-          run -b 'tmux bind -t vi-copy L end-of-line 2> /dev/null || true'
-          run -b 'tmux bind -T copy-mode-vi L send -X end-of-line 2> /dev/null || true'
+          bind -T copy-mode-vi v send-keys -X begin-selection
+          bind -T copy-mode-vi C-v send-keys -X rectangle-toggle
+          bind -T copy-mode-vi y send-keys -X copy-selection-and-cancel
+          bind -T copy-mode-vi Escape send-keys -X cancel
+          bind -T copy-mode-vi H send-keys -X start-of-line
+          bind -T copy-mode-vi L send-keys -X end-of-line
         '';
       }
       {
@@ -70,7 +67,7 @@
       bind b split-window -h -c "#{pane_current_path}"
       bind v split-window -v -c "#{pane_current_path}"
 
-      bind r source-file ~/.config/tmux/tmux.conf \: display-message "Loaded tmux config"
+      bind r source-file "${config.xdg.configHome}/tmux/tmux.conf" \; display-message "Loaded tmux config"
 
       color_status_text="colour245"
       color_window_off_status_bg="colour238"
@@ -83,12 +80,11 @@
       bind -r h select-pane -R
       bind -r l select-pane -L
 
-      bind-key -r f run-shell "tmux neww ~/.local/bin/tmux-sessionizer"
-      bind-key -r M-h run-shell "tmux neww tmux-sessionizer -s 0"
-      bind-key -r M-t run-shell "tmux neww tmux-sessionizer -s 1"
-      bind-key -r M-n run-shell "tmux neww tmux-sessionizer -s 2"
-      bind-key -r M-s run-shell "tmux neww tmux-sessionizer -s 3"
-
+      bind-key -r f new-window "${tms}"
+      bind-key -r M-h new-window "${tms} marks 0"
+      bind-key -r M-t new-window "${tms} marks 1"
+      bind-key -r M-n new-window "${tms} marks 2"
+      bind-key -r M-s new-window "${tms} marks 3"
     '';
   };
 }

@@ -111,7 +111,7 @@
     # Lspsaga Peek Definition
     {
       action = ":Lspsaga peek_definition<CR>";
-      key = "<C-e>";
+      key = "<leader>pd";
       options = {
         silent = true;
         noremap = true;
@@ -146,12 +146,12 @@
     # Smart Split Resize Left
     {
       mode = "n";
-      key = "<C-h>";
+      key = "<leader>rh";
       action = ":lua require('smart-splits').resize_left()<CR>";
       options.silent = true;
     }
 
-    # Smart Split Resize Left
+    # Smart Split Resize Right
     {
       mode = "n";
       key = "<C-j>";
