@@ -9,12 +9,12 @@
       ./slyvest.nix
   ];
 
-  services.slyvest = {
-    enable = true;
-    journal = "/home/iqbalsonata/Programming/slyvest/data/journal.sqlite";
-    enableAuthoring = true; # Explicit user opt-in; backups remain disabled.
-  };
-
+  # services.slyvest = {
+  #   enable = false;
+  #   journal = "/home/iqbalsonata/Programming/slyvest/data/journal.sqlite";
+  #   enableAuthoring = true; # Explicit user opt-in; backups remain disabled.
+  # };
+  #
   # imports = [];
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
@@ -89,7 +89,6 @@
     pkgs.mc
     pkgs.go
     pkgs.opencode
-    pkgs.kiro-cli
     pkgs.rtk
     pkgs.ripgrep
     pkgs.uv
